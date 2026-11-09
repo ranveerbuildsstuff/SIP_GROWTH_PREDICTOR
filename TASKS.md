@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 4 complete (Part 1 AI Discovery Engine)
+Current slice: Slice 5 complete (Deliverable: AI Evidence Log & Golden Set Benchmark)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
@@ -42,12 +42,12 @@ Current slice: Slice 4 complete (Part 1 AI Discovery Engine)
 - **Done when**: `/discovery` quantifies and compares all opportunity areas, live review analyzer works, and all 4 verification commands pass.
 
 ## Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
-- [ ] Build `src/pages/EvidencePage.tsx` to serve as the live, shareable AI Evidence Log deliverable.
-- [ ] Display Section 1: Sources & Volume Analysed table (breakdown by channel, tenure cohort, and segment).
-- [ ] Display Section 2: The 20-Item Hand-Labelled Golden Set table showing `Input Excerpt`, `Human Label`, `AI Engine Label`, `Safe Fallback Check`, `Agreement Stamp`, and `Failure Mode Analysis`, plus live agreement rate KPI cards.
-- [ ] Display Section 3: The 3 Rejected / Corrected AI Outputs cards (`Raw AI Output` vs. `Human Correction` vs. `Why Rejected`).
-- [ ] Add a "Re-Run Benchmark on 20 Golden Items" interactive button and a "Copy Evidence Log as Markdown (for Google Docs backup)" button.
-- [ ] Add component tests verifying all 20 golden set items and 3 correction cases render and export properly.
+- [x] Build `src/pages/EvidencePage.tsx` to serve as the live, shareable AI Evidence Log deliverable.
+- [x] Display Section 1: Sources & Volume Analysed table (breakdown by channel, tenure cohort, and segment).
+- [x] Display Section 2: The 20-Item Hand-Labelled Golden Set table showing `Input Excerpt`, `Human Label`, `AI Engine Label`, `Safe Fallback Check`, `Agreement Stamp`, and `Failure Mode Analysis`, plus live agreement rate KPI cards.
+- [x] Display Section 3: The 3 Rejected / Corrected AI Outputs cards (`Raw AI Output` vs. `Human Correction` vs. `Why Rejected`).
+- [x] Add a "Re-Run Benchmark on 20 Golden Items" interactive button and a "Copy Evidence Log as Markdown (for Google Docs backup)" button.
+- [x] Add component tests verifying all 20 golden set items and 3 correction cases render and export properly.
 - **Done when**: `/evidence` satisfies 100% of the AI Evidence Log rubric requirements and all 4 verification commands pass.
 
 ## Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)

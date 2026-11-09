@@ -5,14 +5,28 @@
 - [x] Slice 2: Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets (`src/data`)
 - [x] Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)
 - [x] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
-- [ ] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
+- [x] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
 - [ ] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
 - [ ] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
 - [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 4 complete (Part 1 AI Discovery Engine)
+Current slice: Slice 5 complete (Deliverable: AI Evidence Log & Golden Set Benchmark)
 
 ## Decisions & deviations
+- **Slice 5 (Deliverable: AI Evidence Log & Golden Set Benchmark Suite — `/evidence`)**:
+  - Implemented `src/pages/EvidencePage.tsx` delivering the publicly verifiable fellowship audit log deliverable:
+    - Header featuring prominent `Deliverable — AI Evidence Log` title, visible `[PUBLIC AUDIT LOG]` telemetry badge, and `BENCHMARK: 90.0% AGREED` status indicator.
+    - Section 1: Source & Volume Breakdown table displaying analyzed items across Google Play Store, Apple App Store, Reddit (r/mutualfunds), TradingQ&A, and YouTube Comments (70 total items, 100% schema-validated), along with the tenure cohort distribution across Months 1–12 (M1: 10, M2–M3: 15, M4–M6: 13, M7–M12: 32).
+    - Section 2: 20-Item Golden Set Benchmark with 4 high-contrast KPI cards (`Total Golden Set Items: 20`, `Overall Agreement Rate: 90.0%`, `Theme Agreement Rate: 90.0%`, `Eval Gate / Fallback Match: 100.0%`).
+    - Interactive "Re-Run Benchmark" button executing live client-side validation using `computeGoldenSetBenchmark(items)` with a last-verified timestamp.
+    - Side-by-side evaluation table comparing Human Ground Truth vs. AI Engine Predictions across all 20 items (17 authentic user reviews + 3 adversarial mentor prompts asking for fund tips), displaying `Agreed` badges in emerald/teal and `Disagreed` badges in amber.
+    - Prominently styled failure mode callout cards for items #19 and #20 explaining the exact keyword over-indexing vs. human root-cause reading.
+    - Quick-filter tabs (`All (20)`, `Agreed (18)`, `Disagreed (2)`, `Adversarial (3)`) allowing mentors to inspect edge cases in one click.
+    - Section 3: 3 Documented AI Correction cases where human review overrode generative AI proposals (Case 1: rejecting generic "market crash" taxonomy; Case 2: rejecting gamified Duolingo-style streak FOMO and loss-aversion; Case 3: hard-blocking mutual fund scheme switching under SEBI RIA regulations).
+    - 1-Click Markdown Exporter: "Copy to Clipboard (Markdown)" button that formats the entire Evidence Log (Source Volumes, 20-Item Golden Set, and 3 Corrections) into clean GFM Markdown for mentors to paste into Google Docs.
+  - Connected React Router in `src/App.tsx` replacing the `/evidence` placeholder.
+  - Added comprehensive component tests in `src/pages/__tests__/EvidencePage.test.tsx` verifying source breakdown table rendering, 20 golden set items, failure mode display, filter tabs, 3 correction cases, and clipboard markdown export. Total test suite expanded to 86 tests across 12 test suites (all passing).
+  - All 4 verification commands (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) passed with zero errors and zero warnings.
 - **Slice 4 (Part 1 AI Discovery Engine — `/discovery`)**:
   - Implemented `src/pages/DiscoveryPage.tsx` delivering the interactive Part 1 AI Discovery Engine:
     - High-level corpus summary cards reading `getCorpusSummary()` (70 grounded Indian investor reviews, top friction theme `Binary Pause Turns into Silent 12-Month Permanent Lapse` with score 94.0, highest-risk tenure cohort `M7–M12` with 32 cumulative lapse items, and 3.91/5 avg severity across 11.8 stress-period app checks/mo).

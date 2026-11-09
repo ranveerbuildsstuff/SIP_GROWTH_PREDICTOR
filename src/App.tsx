@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './ui/Layout';
 import MetricsPage from './pages/MetricsPage';
 import DiscoveryPage from './pages/DiscoveryPage';
+import EvidencePage from './pages/EvidencePage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
 export const App: React.FC = () => {
@@ -13,24 +14,7 @@ export const App: React.FC = () => {
           <Route index element={<Navigate to="/metrics" replace />} />
           <Route path="metrics" element={<MetricsPage />} />
           <Route path="discovery" element={<DiscoveryPage />} />
-          <Route
-            path="evidence"
-            element={
-              <PlaceholderPage
-                title="AI Evidence Log & Golden Set Benchmark"
-                part="Fellowship Deliverable"
-                slice={5}
-                description="Publicly verifiable audit trail containing source breakdowns, the 20-item Golden Set, and documented AI failure corrections."
-                keyDeliverables={[
-                  'Source and volume breakdown table across 5 Indian investor channels',
-                  '20-Item Golden Set Benchmark Table with Human vs Engine predictions & agreement stamps',
-                  'Live Agreement Rate KPI cards (Theme Agreement, Fallback Agreement, Overall 90.0%)',
-                  '3 Documented AI Correction Cases with human reasoning overrides',
-                  'Exportable markdown evidence summary for fellowship submission',
-                ]}
-              />
-            }
-          />
+          <Route path="evidence" element={<EvidencePage />} />
           <Route
             path="research"
             element={
