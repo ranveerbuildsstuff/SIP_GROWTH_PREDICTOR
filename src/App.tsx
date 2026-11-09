@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './ui/Layout';
 import MetricsPage from './pages/MetricsPage';
+import DiscoveryPage from './pages/DiscoveryPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
 export const App: React.FC = () => {
@@ -11,23 +12,7 @@ export const App: React.FC = () => {
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/metrics" replace />} />
           <Route path="metrics" element={<MetricsPage />} />
-          <Route
-            path="discovery"
-            element={
-              <PlaceholderPage
-                title="Part 1 — AI Discovery Engine"
-                part="Part 1"
-                slice={4}
-                description="Multi-source feedback analyzer spanning 70+ real Indian investor reviews across Google Play, App Store, Reddit, TradingQ&A, and YouTube."
-                keyDeliverables={[
-                  'Answers to all 9 PM discovery prompts with grounded corpus evidence',
-                  'Interactive multi-source & tenure cohort filters (M1, M2-M3, M4-M6, M7-M12)',
-                  'Quantified Opportunity Ranking Table (Frequency × Severity × Reach × Solvability)',
-                  'Interactive Live Feedback Review Analyzer drawer for mentor testing',
-                ]}
-              />
-            }
-          />
+          <Route path="discovery" element={<DiscoveryPage />} />
           <Route
             path="evidence"
             element={

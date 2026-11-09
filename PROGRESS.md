@@ -4,15 +4,27 @@
 - [x] Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Slice 2: Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets (`src/data`)
 - [x] Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)
-- [ ] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
+- [x] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
 - [ ] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
 - [ ] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
 - [ ] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
 - [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition)
+Current slice: Slice 4 complete (Part 1 AI Discovery Engine)
 
 ## Decisions & deviations
+- **Slice 4 (Part 1 AI Discovery Engine — `/discovery`)**:
+  - Implemented `src/pages/DiscoveryPage.tsx` delivering the interactive Part 1 AI Discovery Engine:
+    - High-level corpus summary cards reading `getCorpusSummary()` (70 grounded Indian investor reviews, top friction theme `Binary Pause Turns into Silent 12-Month Permanent Lapse` with score 94.0, highest-risk tenure cohort `M7–M12` with 32 cumulative lapse items, and 3.91/5 avg severity across 11.8 stress-period app checks/mo).
+    - Multi-dimensional filters (Source channel: 5 platforms; Tenure Cohort: M1, M2-M3, M4-M6, M7-M12; User Segment: 4 personas; Intent Signal: 5 stages) plus instant keyword/handle search, dynamically slicing the grounded 70-item dataset using `filterCorpus()`.
+    - Quantified Opportunity Comparison Table: dynamic recalculation of `quantifyOpportunities(filteredItems)` showing Rank (#1 to #6), Theme Title, Target Product Outcome, Frequency Count and %, Avg Severity (1–5 scale), Reach (1–5 scale), Solvability (1–5 scale), and normalized 0–100 Opportunity Score rendered as color-blind safe monospace badges (`teal`, `blue`, `amber`).
+    - Segment × Friction Distribution Matrix heatmap cross-tabulating all 6 friction themes against the 4 investor segments with color-blind safe intensity highlights.
+    - Grounded Evidence Corpus tab rendering full quote cards with anonymized author handles, source stamps, tenure/segment/intent badges, and documented manual workarounds.
+    - 9 Foundational PM Discovery Questions tab delivering complete qualitative and quantitative analysis addressing all fellowship Part 1 prompts grounded in authentic Indian banking and investor behavior.
+    - "Live Feedback Analyzer" collapsible side drawer with quick test prompt chips, review input textarea, and deterministic AI classification simulation (Classified Theme, Intent Signal, Severity Rating, Predicted Segment/Tenure, Recommended Retention Intervention, and Raw JSON view).
+  - Wired React Router in `src/App.tsx` replacing the placeholder route for `/discovery`.
+  - Added comprehensive component tests in `src/pages/__tests__/DiscoveryPage.test.tsx` verifying page render, multi-dimensional filter updates, opportunity recalculations, tab transitions, and the Live Analyzer workflow. Total test suite expanded to 78 tests across 11 test files (all passing).
+  - Production build (`tsc -b && vite build`), TypeScript typecheck, ESLint, and Vitest test suite all pass with zero errors and zero warnings.
 - **Slice 3b (Fix — Mobile Touch Targets & WCAG Compliance)**:
    - Updated mobile hamburger menu toggle button in `src/ui/Layout.tsx` with `min-w-[44px] min-h-[44px] flex items-center justify-center` ensuring strict >= 44x44px touch targets.
    - Updated mobile drawer `<NavLink>` links in `src/ui/Layout.tsx` with `min-h-[44px] py-3` ensuring all navigation items meet mobile touch guidelines.

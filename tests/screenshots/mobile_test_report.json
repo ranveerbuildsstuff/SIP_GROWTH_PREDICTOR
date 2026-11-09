@@ -1,0 +1,182 @@
+{
+  "test1": {
+    "name": "Viewport 360x800",
+    "status": "PASS",
+    "data": {
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "clientWidth": 360,
+      "clientHeight": 800
+    }
+  },
+  "test2": {
+    "name": "Horizontal Overflow Check",
+    "status": "PASS",
+    "data": {
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "bodyScrollWidth": 360,
+      "bodyClientWidth": 360
+    },
+    "hasOverflow": false
+  },
+  "screenshotInitial": {
+    "filePath": "E:\\ranveer\\groww-sip-retention\\tests\\screenshots\\initial_mobile_page.png",
+    "size": 31649
+  },
+  "test3_4": {
+    "name": "Hamburger Bounding Box (>= 44x44px)",
+    "status": "PASS",
+    "dimensions": {
+      "width": 44,
+      "height": 44
+    },
+    "details": {
+      "found": true,
+      "tag": "BUTTON",
+      "ariaLabel": "Toggle navigation menu",
+      "ariaExpanded": "false",
+      "rect": {
+        "x": 300,
+        "y": 41.5,
+        "width": 44,
+        "height": 44,
+        "top": 41.5,
+        "left": 300,
+        "bottom": 85.5,
+        "right": 344
+      },
+      "computedStyle": {
+        "minWidth": "44px",
+        "minHeight": "44px",
+        "width": "44px",
+        "height": "44px",
+        "padding": "0px",
+        "display": "flex"
+      }
+    }
+  },
+  "test5": {
+    "name": "Drawer Opening Animation & Visibility",
+    "status": "PASS",
+    "details": {
+      "btnExpanded": "true",
+      "drawerPresent": true,
+      "drawerVisible": true,
+      "drawerRect": {
+        "x": 0,
+        "y": 95.5,
+        "width": 360,
+        "height": 311
+      }
+    }
+  },
+  "screenshotOpenDrawer": {
+    "filePath": "E:\\ranveer\\groww-sip-retention\\tests\\screenshots\\open_drawer.png",
+    "size": 70227
+  },
+  "test6": {
+    "name": "Drawer Link Heights (All >= 44px)",
+    "status": "PASS",
+    "totalLinks": 6,
+    "links": [
+      {
+        "text": "Discovery Part 1",
+        "href": "/discovery",
+        "height": 44,
+        "width": 328,
+        "pass": true
+      },
+      {
+        "text": "Metrics Part 2",
+        "href": "/metrics",
+        "height": 46,
+        "width": 328,
+        "pass": true
+      },
+      {
+        "text": "Evidence Deliverable",
+        "href": "/evidence",
+        "height": 44,
+        "width": 328,
+        "pass": true
+      },
+      {
+        "text": "Research Part 3-4",
+        "href": "/research",
+        "height": 44,
+        "width": 328,
+        "pass": true
+      },
+      {
+        "text": "Cushion MVP Part 5",
+        "href": "/mvp",
+        "height": 44,
+        "width": 328,
+        "pass": true
+      },
+      {
+        "text": "Deck & Risks Part 6-8",
+        "href": "/deck",
+        "height": 44,
+        "width": 328,
+        "pass": true
+      }
+    ]
+  },
+  "test7": {
+    "name": "Click Discovery & Drawer Dismissal",
+    "status": "PASS",
+    "destinationUrl": "http://localhost:5173/discovery",
+    "destinationPath": "/discovery",
+    "drawerClosed": true,
+    "details": {
+      "url": "http://localhost:5173/discovery",
+      "pathname": "/discovery",
+      "drawerPresent": false,
+      "btnExpanded": "false",
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "bodyScrollWidth": 360,
+      "heading": "Part 1 — AI Discovery Engine"
+    }
+  },
+  "screenshotDiscovery": {
+    "filePath": "E:\\ranveer\\groww-sip-retention\\tests\\screenshots\\discovery_page.png",
+    "size": 74894
+  },
+  "test8": {
+    "name": "Reopen Drawer, Click Metrics & Drawer Dismissal",
+    "status": "PASS",
+    "destinationUrl": "http://localhost:5173/metrics",
+    "destinationPath": "/metrics",
+    "drawerClosed": true,
+    "details": {
+      "url": "http://localhost:5173/metrics",
+      "pathname": "/metrics",
+      "drawerPresent": false,
+      "btnExpanded": "false",
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "bodyScrollWidth": 360,
+      "heading": "Metric Decomposition Tree & Opportunity Levers"
+    }
+  },
+  "screenshotMetrics": {
+    "filePath": "E:\\ranveer\\groww-sip-retention\\tests\\screenshots\\metrics_page.png",
+    "size": 94016
+  },
+  "anonymity": {
+    "name": "Strict Anonymity Verification",
+    "status": "PASS",
+    "data": {
+      "hasAnonymousTag": true,
+      "emailsFound": [],
+      "keywordsFound": [],
+      "docTitle": "NL_Groww — SIP Pulse & Cushion Retention Engine",
+      "headerTextSnippet": "[SYSTEM: ACTIVE]\n•\nNORTH STAR: 12-Month First-Time SIP Continuation (52% → 65%)\n•\nAMFI EDUCATIONAL COMPLIANCE: 100% NON-ADVISORY",
+      "navBrandingSnippet": "GP\n[NL_Groww]\nSIP Pulse & Cushion\nRetention Discovery & Eval-Gated MVP",
+      "footerSnippet": "[PROJECT: NL_Groww]\nEducational PM Sandbox for First-Time SIP Retention\nSEBI / AMFI Non-Advisory Guidelines Compliant\nBRAND TEAL #00A37A\nANALYTICS #0072B2\nCAUTION #D97706\nFALLBACK #BE123C"
+    }
+  }
+}

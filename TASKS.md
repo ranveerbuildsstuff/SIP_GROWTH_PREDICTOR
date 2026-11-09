@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System, Part 2 Metric Decomposition & Slice 3b Touch Target Fixes)
+Current slice: Slice 4 complete (Part 1 AI Discovery Engine)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
@@ -34,11 +34,11 @@ Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System, Part
 - **Done when**: App shell and `/metrics` render cleanly at 360px and 1280px, follow `DESIGN.md`, and all 4 verification commands pass.
 
 ## Slice 4: Part 1 AI Discovery Engine (`/discovery`)
-- [ ] Build `src/pages/DiscoveryPage.tsx` answering the 9 Part 1 discovery questions using the multi-source corpus.
-- [ ] Build interactive filters by Source (`play_store`, `reddit`, `tradingqna`, `youtube`, `app_store`), Tenure (`M1`, `M2-M3`, `M4-M6`, `M7-M12`), Segment, and Intent Signal.
-- [ ] Build the Quantified Opportunity Comparison Table (`Frequency`, `Severity`, `Reach`, `Solvability`, `Opportunity Score 0-100`) and Segment × Friction Heatmap.
-- [ ] Build an interactive "Live Feedback Analyzer" drawer where a mentor can paste any custom user review or Reddit comment and watch the engine classify theme, intent, tenure risk, and opportunity mapping in real time.
-- [ ] Add component tests for filtering, opportunity table rendering, and live review classification.
+- [x] Build `src/pages/DiscoveryPage.tsx` answering the 9 Part 1 discovery questions using the multi-source corpus.
+- [x] Build interactive filters by Source (`play_store`, `reddit`, `tradingqna`, `youtube`, `app_store`), Tenure (`M1`, `M2-M3`, `M4-M6`, `M7-M12`), Segment, and Intent Signal.
+- [x] Build the Quantified Opportunity Comparison Table (`Frequency`, `Severity`, `Reach`, `Solvability`, `Opportunity Score 0-100`) and Segment × Friction Heatmap.
+- [x] Build an interactive "Live Feedback Analyzer" drawer where a mentor can paste any custom user review or Reddit comment and watch the engine classify theme, intent, tenure risk, and opportunity mapping in real time.
+- [x] Add component tests for filtering, opportunity table rendering, and live review classification.
 - **Done when**: `/discovery` quantifies and compares all opportunity areas, live review analyzer works, and all 4 verification commands pass.
 
 ## Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
