@@ -13,6 +13,11 @@
 Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition)
 
 ## Decisions & deviations
+- **Slice 3b (Fix — Mobile Touch Targets & WCAG Compliance)**:
+   - Updated mobile hamburger menu toggle button in `src/ui/Layout.tsx` with `min-w-[44px] min-h-[44px] flex items-center justify-center` ensuring strict >= 44x44px touch targets.
+   - Updated mobile drawer `<NavLink>` links in `src/ui/Layout.tsx` with `min-h-[44px] py-3` ensuring all navigation items meet mobile touch guidelines.
+   - Added automated component tests in `src/ui/__tests__/Layout.test.tsx` checking for `min-w-[44px]` and `min-h-[44px]` classes. Total test count increased to 69 tests across 10 test suites (all passing).
+   - Re-verified full browser test checklist in Chrome: all 8 tests pass, including Test 8 mobile responsiveness and touch target measurements.
 - **Slice 3 (App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition)**:
    - Configured `@fontsource/inter` and `@fontsource/jetbrains-mono` typography, alongside strict Okabe-Ito color-blind safe CSS variables/tokens matching `DESIGN.md` (Primary Brand Teal `#00A37A`, Analytical Blue `#0072B2`, Caution Amber `#D97706`, Berry-Crimson `#BE123C`, and dark telemetry panel surfaces).
    - Built reusable, accessible UI component library in `src/ui/`: `Button`, `Card`, `Badge`, `EvalGateBanner`, `Tabs`, `Input`, `Select`, `Textarea`, `EmptyState`.

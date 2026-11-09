@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition)
+Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System, Part 2 Metric Decomposition & Slice 3b Touch Target Fixes)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.

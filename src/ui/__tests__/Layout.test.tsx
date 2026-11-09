@@ -75,4 +75,22 @@ describe('Layout App Shell', () => {
     expect(screen.getByText(/NORTH STAR: 12-Month First-Time SIP Continuation/i)).toBeInTheDocument();
     expect(screen.getByText(/AMFI EDUCATIONAL COMPLIANCE: 100% NON-ADVISORY/i)).toBeInTheDocument();
   });
+
+  it('enforces >= 44px mobile touch targets on hamburger button and drawer links', async () => {
+    const user = userEvent.setup();
+    renderLayout();
+
+    const menuToggle = screen.getByRole('button', { name: /toggle navigation menu/i });
+    expect(menuToggle).toHaveClass('min-w-[44px]');
+    expect(menuToggle).toHaveClass('min-h-[44px]');
+
+    // Open mobile menu drawer
+    await user.click(menuToggle);
+
+    const drawerLinks = screen.getAllByRole('link', { name: /discovery/i });
+    // Find the one in the mobile drawer (has min-h-[44px])
+    const mobileLink = drawerLinks.find((el) => el.classList.contains('min-h-[44px]'));
+    expect(mobileLink).toBeDefined();
+    expect(mobileLink).toHaveClass('py-3');
+  });
 });

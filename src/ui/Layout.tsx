@@ -168,7 +168,7 @@ export const Layout: React.FC = () => {
             {/* Mobile Menu Toggle */}
             <button
               type="button"
-              className="md:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A37A]"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A37A]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
@@ -188,7 +188,7 @@ export const Layout: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between min-h-[44px] px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-[#E6F7F2] text-[#064E3B] font-semibold border border-[#A7F3D0]'
                       : 'text-slate-700 hover:bg-slate-50'
