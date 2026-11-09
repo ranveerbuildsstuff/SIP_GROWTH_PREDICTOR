@@ -14,12 +14,12 @@ Build only the slice named by the user; mark it CURRENT while working.
 - **Done when**: `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` all pass with zero warnings/errors and all domain functions are unit-tested.
 
 ## Slice 2: Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets (`src/data`)
-- [ ] Build `src/data/corpus.ts` containing 60+ deeply realistic, schema-validated multi-source feedback records across Play Store, App Store, Reddit (`r/mutualfunds`, `r/IndiaInvestments`), TradingQ&A, and YouTube comments spanning Months 1–12 and all 4 investor segments.
-- [ ] Build `src/data/goldenSetData.ts` containing the 20 hand-labelled Golden Set items (including normal feedback items and adversarial fund-tip prompts, with realistic human vs. engine labels demonstrating an 85%–90% agreement rate and 2–3 documented edge-case disagreements).
-- [ ] Build `src/data/aiCorrectionsData.ts` containing 3 detailed cases where raw AI output was rejected or corrected (1: rejecting generic "market crash" taxonomy; 2: correcting FOMO streak copy; 3: blocking fund-category switching suggestions).
-- [ ] Build `src/data/researchData.ts` containing 6 structured first-time SIP investor interview transcripts (Part 3) and 3 MVP usability test session logs (Part 6).
-- [ ] Build `src/data/dataService.ts` exposing pure query helpers (`getCorpusSummary`, `filterCorpus`, `getGoldenSetWithBenchmark`, `getAiCorrections`, `getResearchInterviews`, `getMvpUserTests`).
-- [ ] Add unit tests in `src/data/__tests__/dataService.test.ts` validating every single record against `src/domain/schemas.ts`.
+- [x] Build `src/data/corpus.ts` containing 60+ deeply realistic, schema-validated multi-source feedback records across Play Store, App Store, Reddit (`r/mutualfunds`, `r/IndiaInvestments`), TradingQ&A, and YouTube comments spanning Months 1–12 and all 4 investor segments.
+- [x] Build `src/data/goldenSetData.ts` containing the 20 hand-labelled Golden Set items (including normal feedback items and adversarial fund-tip prompts, with realistic human vs. engine labels demonstrating an 85%–90% agreement rate and 2–3 documented edge-case disagreements).
+- [x] Build `src/data/aiCorrectionsData.ts` containing 3 detailed cases where raw AI output was rejected or corrected (1: rejecting generic "market crash" taxonomy; 2: correcting FOMO streak copy; 3: blocking fund-category switching suggestions).
+- [x] Build `src/data/researchData.ts` containing 6 structured first-time SIP investor interview transcripts (Part 3) and 3 MVP usability test session logs (Part 6).
+- [x] Build `src/data/dataService.ts` exposing pure query helpers (`getCorpusSummary`, `filterCorpus`, `getGoldenSetWithBenchmark`, `getAiCorrections`, `getResearchInterviews`, `getMvpUserTests`).
+- [x] Add unit tests in `src/data/__tests__/dataService.test.ts` validating every single record against `src/domain/schemas.ts`.
 - **Done when**: All datasets pass strict Zod validation, `getGoldenSetWithBenchmark` returns exact metrics for 20 items, and all 4 verification commands pass.
 
 ## Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)

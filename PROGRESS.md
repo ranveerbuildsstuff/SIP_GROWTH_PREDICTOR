@@ -2,7 +2,7 @@
 
 ## Slices Checklist
 - [x] Slice 1: Scaffold + Domain Model (`src/domain`)
-- [ ] Slice 2: Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets (`src/data`)
+- [x] Slice 2: Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets (`src/data`)
 - [ ] Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)
 - [ ] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
 - [ ] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
@@ -10,9 +10,18 @@
 - [ ] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
 - [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 1 complete (Scaffold + Domain Model)
+Current slice: Slice 2 complete (Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets)
 
 ## Decisions & deviations
+- **Slice 2 (Grounded Indian SIP Corpus, 20-Item Golden Set & Evidence Datasets)**:
+  - Authored `src/data/corpus.ts` containing 70 deeply realistic, schema-validated `FeedbackItem` records spanning Months 1–12, 5 sources (`play_store`, `app_store`, `reddit`, `tradingqna`, `youtube`), and all 4 user segments with rich Indian banking nuances (NACH bounce penalty fear, ₹450/₹590 HDFC/SBI charges, salary credit cycle mismatches, early XIRR flatline, and Groww binary pause lapsing).
+  - Authored `src/data/goldenSetData.ts` with exactly 20 hand-labelled `GoldenSetItem` records (17 authentic user reviews + 3 adversarial mentor prompts asking for return guarantees and fund picks). Ground-truth human vs. engine predictions reflect an exact 90.0% overall agreement rate (18 agreed, 2 documented edge-case failure modes).
+  - Authored `src/data/aiCorrectionsData.ts` documenting 3 rigorous cases where human review overrode raw AI output: rejecting generic "market crash" clustering, rejecting FOMO "streak-saver" gamification, and blocking mutual fund category/scheme switching.
+  - Authored `src/data/researchData.ts` defining `ResearchInterview` and `MvpUserTest` interfaces, 6 structured primary research interview transcripts across all 6 fellowship research dimensions, and 3 usability test session logs of the Cushion Coach.
+  - Authored `src/data/dataService.ts` exposing pure query helpers: `getCorpusSummary`, `filterCorpus`, `getGoldenSetWithBenchmark`, `getAiCorrections`, `getResearchInterviews`, `getMvpUserTests`, and `getFeedbackItemById`.
+  - Authored `src/data/__tests__/dataService.test.ts` with 24 tests strictly validating 100% of all data records against Zod schemas, filter behavior, summary aggregations, and golden set benchmark metrics. Total suite test count: 48 tests passing across 7 files.
+  - Maintained strict dependency flow `data -> domain` with zero UI/page dependencies.
+  - Production build (`tsc -b && vite build`) and ESLint checks pass with zero warnings or errors.
 - **Slice 1 (Scaffold + Domain Model)**:
   - Initialized single-page Vite React 19 app with TypeScript (strict), Tailwind CSS v4, and React Router v7.
   - Authored pure domain types and Zod schemas in `src/domain/schemas.ts` with plain-language validation helpers `validateFeedbackItem` and `validateCushionInput`.
