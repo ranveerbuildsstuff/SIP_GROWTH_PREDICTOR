@@ -1088,3 +1088,6 @@ export const groundedSipCorpus: FeedbackItem[] = [
     severityScore: 4,
   },
 ];
+
+export const corpus = groundedSipCorpus;
+

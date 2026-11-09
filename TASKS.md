@@ -2,6 +2,8 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
+Current slice: Slice 3 complete (App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition)
+
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
 - [x] Create minimal placeholder home page (`src/App.tsx`) + smoke test (`src/App.test.tsx`), and `.gitkeep` placeholders in `src/data`, `src/services`, `src/ui`, `src/pages`, `src/lib`.
@@ -23,12 +25,12 @@ Build only the slice named by the user; mark it CURRENT while working.
 - **Done when**: All datasets pass strict Zod validation, `getGoldenSetWithBenchmark` returns exact metrics for 20 items, and all 4 verification commands pass.
 
 ## Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)
-- [ ] Add `lucide-react`, `@fontsource/inter`, and `@fontsource/jetbrains-mono`.
-- [ ] Configure color-blind safe CSS variables and Tailwind tokens matching `DESIGN.md`.
-- [ ] Build reusable components in `src/ui`: `Button`, `Card`, `Badge`, `Tabs`, `Select`, `Input`, `Textarea`, `EvalGateBanner`, `EmptyState`.
-- [ ] Build persistent top navigation shell (`NL_Groww` anonymous header, quick links to `/discovery`, `/metrics`, `/evidence`, `/research`, `/mvp`, `/deck`, plus a mentor "Quick Guide" modal).
-- [ ] Build `src/pages/MetricsPage.tsx` (Part 2): interactive decomposition tree of `12-Month First-Time SIP Continuation Rate` into Product Outcomes, Cohort Behaviors, and Opportunity Levers linked to Discovery Engine scores.
-- [ ] Add component tests for the App Shell navigation and `MetricsPage`.
+- [x] Add `lucide-react`, `@fontsource/inter`, and `@fontsource/jetbrains-mono`.
+- [x] Configure color-blind safe CSS variables and Tailwind tokens matching `DESIGN.md`.
+- [x] Build reusable components in `src/ui`: `Button`, `Card`, `Badge`, `Tabs`, `Select`, `Input`, `Textarea`, `EvalGateBanner`, `EmptyState`.
+- [x] Build persistent top navigation shell (`NL_Groww` anonymous header, quick links to `/discovery`, `/metrics`, `/evidence`, `/research`, `/mvp`, `/deck`, plus a mentor "Quick Guide" modal).
+- [x] Build `src/pages/MetricsPage.tsx` (Part 2): interactive decomposition tree of `12-Month First-Time SIP Continuation Rate` into Product Outcomes, Cohort Behaviors, and Opportunity Levers linked to Discovery Engine scores.
+- [x] Add component tests for the App Shell navigation and `MetricsPage`.
 - **Done when**: App shell and `/metrics` render cleanly at 360px and 1280px, follow `DESIGN.md`, and all 4 verification commands pass.
 
 ## Slice 4: Part 1 AI Discovery Engine (`/discovery`)
