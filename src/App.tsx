@@ -4,6 +4,7 @@ import Layout from './ui/Layout';
 import MetricsPage from './pages/MetricsPage';
 import DiscoveryPage from './pages/DiscoveryPage';
 import EvidencePage from './pages/EvidencePage';
+import ResearchPage from './pages/ResearchPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
 export const App: React.FC = () => {
@@ -15,23 +16,7 @@ export const App: React.FC = () => {
           <Route path="metrics" element={<MetricsPage />} />
           <Route path="discovery" element={<DiscoveryPage />} />
           <Route path="evidence" element={<EvidencePage />} />
-          <Route
-            path="research"
-            element={
-              <PlaceholderPage
-                title="Part 3 & 4 — Primary User Research Lab & Problem Evolution"
-                part="Part 3 & 4"
-                slice={6}
-                description="Deep-dive primary research transcripts with 6 first-time Indian SIP investors and the formal problem definition evolution."
-                keyDeliverables={[
-                  '6 Structured User Interview transcripts spanning all 6 research dimensions',
-                  'Validation vs Challenge Matrix comparing Primary Research against AI Discovery',
-                  'Problem Statement Evolution: Business Metric → Product Outcomes → AI Discovery → Primary Research → Problem Definition',
-                  'Interactive Structured User Interview Simulator for live mentor exploration',
-                ]}
-              />
-            }
-          />
+          <Route path="research" element={<ResearchPage />} />
           <Route
             path="mvp"
             element={

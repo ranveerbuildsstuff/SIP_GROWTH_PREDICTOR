@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 5 complete (Deliverable: AI Evidence Log & Golden Set Benchmark)
+Current slice: Slice 6 complete (Part 3 & 4 Primary User Research & Problem Definition)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
@@ -51,12 +51,12 @@ Current slice: Slice 5 complete (Deliverable: AI Evidence Log & Golden Set Bench
 - **Done when**: `/evidence` satisfies 100% of the AI Evidence Log rubric requirements and all 4 verification commands pass.
 
 ## Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
-- [ ] Build `src/pages/ResearchPage.tsx` covering Part 3 (User Research) and Part 4 (Problem Definition).
-- [ ] Render the 6 target-segment user interview deep-dives (covering all 6 required research dimensions: why they started, experience since, pause/stop triggers, checking habits, external workarounds, continuation drivers).
-- [ ] Build a "Validation vs. Challenge Matrix" showing what primary research validated from the AI Discovery Engine vs. what it challenged or overturned.
-- [ ] Render the structured Part 4 Problem Definition card and the 5-stage evolution flow (`Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition`).
-- [ ] Include an interactive "Run Structured User Interview" simulator where a user or mentor can answer the 6 research questions and generate a structured transcript summary.
-- [ ] Add component tests for `/research`.
+- [x] Build `src/pages/ResearchPage.tsx` covering Part 3 (User Research) and Part 4 (Problem Definition).
+- [x] Render the 6 target-segment user interview deep-dives (covering all 6 required research dimensions: why they started, experience since, pause/stop triggers, checking habits, external workarounds, continuation drivers).
+- [x] Build a "Validation vs. Challenge Matrix" showing what primary research validated from the AI Discovery Engine vs. what it challenged or overturned.
+- [x] Render the structured Part 4 Problem Definition card and the 5-stage evolution flow (`Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition`).
+- [x] Include an interactive "Run Structured User Interview" simulator where a user or mentor can answer the 6 research questions and generate a structured transcript summary.
+- [x] Add component tests for `/research`.
 - **Done when**: `/research` presents all 6 interviews, the validation/challenge synthesis, and the Part 4 problem statement, and all 4 verification commands pass.
 
 ## Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)

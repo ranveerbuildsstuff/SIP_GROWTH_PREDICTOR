@@ -6,13 +6,35 @@
 - [x] Slice 3: App Shell, Color-Blind Safe Design System & Part 2 Metric Decomposition (`/metrics`)
 - [x] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
 - [x] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
-- [ ] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
+- [x] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
 - [ ] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
 - [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 5 complete (Deliverable: AI Evidence Log & Golden Set Benchmark)
+Current slice: Slice 6 complete (Part 3 & 4 Primary User Research & Problem Definition)
 
 ## Decisions & deviations
+- **Slice 6 (Part 3 & 4 Primary User Research & Problem Definition — `/research`)**:
+  - Implemented `src/pages/ResearchPage.tsx` delivering the interactive Research Lab and PM Problem Definition:
+    - **Header & Telemetry**: Top banner with `Part 3 & 4 — Primary User Research & Problem Definition` title, `[PRIMARY RESEARCH: 6 TRANSCRIPTS]`, `[SYNTHESIS MATRIX]`, and `[PROBLEM DEFINITION v1.0]` badges, plus 1-click "Copy Brief (Markdown)" exporter for mentor evaluation.
+    - **Fellowship Guardrail Banner**: Explicitly calls out `[FELLOWSHIP GUARDRAIL VERIFIED: NON-MARKET-CRASH PROBLEM FRAMING]`, proving that first-time Indian investors churn between Months 2–6 due to month-end bank balance liquidity crunches, bank NACH bounce charges (₹295–₹590), and Groww's rigid binary "Pause or Cancel" architecture rather than market falls.
+    - **Part 4: 5-Stage Problem Evolution Trace**: Built a visual step-flow trace from `Stage 1: Business Metric (52% to 65%)` → `Stage 2: Product Outcomes (Cash-Flow, Mandate Sync, Habit Continuity, Expectation Realism)` → `Stage 3: AI Discovery Engine (70+ reviews, M2-M6 drop-off peak)` → `Stage 4: Primary User Research (6 grounded interviews validating bounce fear and overturning monitoring assumptions)` → `Stage 5: Final Problem Definition`.
+    - **Part 4: The Final PM Problem Definition Card**: High-contrast, institutional specification covering Target Segment (Young Salaried First-Jobbers & Irregular Gig Earners, Months 2–6, ₹1,000–₹3,000/mo SIP), Moment Solved For (Month-end liquidity squeeze + Early return flatline disillusionment), Product Outcome Influenced (Preventing temporary pauses from silently lapsing into permanent 12-month exits), Root Cause (Binary all-or-nothing SIP UI + harsh bank NACH penalties), Existing Workarounds (Secondary wallet balance dumping, manual calendar alarms, physical envelope stashing, compulsive uninstallation), and Value Created for User & Groww (+13% continuation lift).
+    - **Part 3: 6 User Interview Transcripts**: Master-detail view with cohort filtering (`Young Salaried (First Job)`, `Irregular Gig / Freelance`, `Student (Pocket Money)`, `Family-Influenced Novice`) and deep-dive cards rendering all 6 required research dimensions:
+      1. *Why they started & expected* (`q1Motivation`)
+      2. *Experience since starting* (`q2EarlyExperience`)
+      3. *Pause/Stop triggers* (`q3PauseStopTriggers`)
+      4. *Checking habits & feelings* (`q4MonitoringHabit`)
+      5. *External workarounds* (`q5ExternalWorkarounds`)
+      6. *Continuation drivers* (`q6ContinuationDrivers`)
+      Alongside participant demographic stats, SIP amounts, statuses (`active`, `paused`, `stopped`), key pull quotes, and discovery synthesis correlation notes.
+    - **Validation vs. Challenge Matrix**: High-contrast 2-column comparative synthesis:
+      - *What Primary Research Validated*: Bank NACH bounce fear (#1 pause trigger, ₹295–₹590 penalty wipes out psychological optimism), The Binary Pause Trap (100% of paused users in research quietly lapsed into permanent churn), Statutory NPCI mandate limit panic (₹1,00,000 limit shock without context), and Temporary life event friction.
+      - *What Primary Research Challenged*: Inversion of monitoring frequency (users check *more frequently*—15 to 25x/month—during corrections/flatlines, not less), Student churn is not just empty pockets (+₹28 profit disillusionment vs. finfluencer crorepati hype), and External finfluencer alarmism multiplier (social media crash reels triggering instant reflex cancellations).
+      - *MVP Architecture Takeaways*: Shows how this research directly reshaped the Slice 7 feature set into ₹100 Keep-Alive Micro-SIP, Payday Date Auto-Shift, and Early Unit Mechanics Explainer.
+    - **Interactive AI User Interviewer Sandbox**: Interactive simulator allowing mentors to select personas, query any of the 6 structured research dimensions, send custom probing questions, or auto-run a complete 6-question qualitative interview with live sentiment and friction tagging.
+  - Wired React Router in `src/App.tsx` replacing the placeholder route with `ResearchPage`.
+  - Authored comprehensive component tests in `src/pages/__tests__/ResearchPage.test.tsx` verifying page render, evolution trace, problem definition cards, 6 dimensions, participant selection, cohort filters, validation matrix, and AI interviewer sandbox. Total test suite expanded to 95 tests across 13 test files (all passing).
+  - All 4 verification commands (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) passed with zero errors and zero warnings.
 - **Slice 5 (Deliverable: AI Evidence Log & Golden Set Benchmark Suite — `/evidence`)**:
   - Implemented `src/pages/EvidencePage.tsx` delivering the publicly verifiable fellowship audit log deliverable:
     - Header featuring prominent `Deliverable — AI Evidence Log` title, visible `[PUBLIC AUDIT LOG]` telemetry badge, and `BENCHMARK: 90.0% AGREED` status indicator.
