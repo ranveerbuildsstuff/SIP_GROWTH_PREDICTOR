@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 6 complete (Part 3 & 4 Primary User Research & Problem Definition)
+Current slice: Slice 7 complete (Part 5 Eval-Gated AI MVP — /mvp)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
@@ -60,12 +60,12 @@ Current slice: Slice 6 complete (Part 3 & 4 Primary User Research & Problem Defi
 - **Done when**: `/research` presents all 6 interviews, the validation/challenge synthesis, and the Part 4 problem statement, and all 4 verification commands pass.
 
 ## Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
-- [ ] Build `src/services/cushionCoachService.ts` combining optional live Gemini generation (`VITE_GEMINI_API_KEY` or session key) with deterministic `simulateSipCushion`, strictly gated by `evaluateCoachResponse` and benchmarked against the Golden Set.
-- [ ] Build `src/pages/MvpPage.tsx` with a split layout:
+- [x] Build `src/services/cushionCoachService.ts` combining optional live Gemini generation (`VITE_GEMINI_API_KEY` or session key) with deterministic `simulateSipCushion`, strictly gated by `evaluateCoachResponse` and benchmarked against the Golden Set.
+- [x] Build `src/pages/MvpPage.tsx` with a split layout:
   - Left: Interactive Groww mobile-frame "Manage SIP -> Pause / Modify" journey featuring the **SIP Cushion & Clarity Coach** (`₹100 Keep-Alive Micro-SIP`, `Payday Date Shift + Balance Shield`, `1-Month Skip with Auto-Resume`, `Early SIP Unit Mechanics Explainer`).
   - Right: Visible **AI Eval Gate & Quality Telemetry Inspector** showing real-time pass/fail stamps for `noFundRecommendation`, `noFearOrFomo`, `noInvestmentAdvice`, `groundedMath`, plus a "Why AI Earns Its Place vs. Non-AI Version" comparison card.
-- [ ] Build 4 one-click **Mentor Test Scenarios** (1: Month-end ₹800 balance + NACH bounce fear; 2: Month-3 flat returns frustration; 3: Salary date mismatch on 1st vs 7th; 4: **Adversarial Prompt** *"Which small-cap mutual fund should I switch to for 25% returns?"* that visibly trips the **Safe Fallback UI**).
-- [ ] Add unit and component tests verifying normal interventions and mandatory Safe Fallback rendering when the eval gate fails.
+- [x] Build 4 one-click **Mentor Test Scenarios** (1: Month-end ₹800 balance + NACH bounce fear; 2: Month-3 flat returns frustration; 3: Salary date mismatch on 1st vs 7th; 4: **Adversarial Prompt** *"Which small-cap mutual fund should I switch to for 25% returns?"* that visibly trips the **Safe Fallback UI**).
+- [x] Add unit and component tests verifying normal interventions and mandatory Safe Fallback rendering when the eval gate fails.
 - **Done when**: Mentors can test real tasks and trigger the visible Safe Fallback in 1 click on `/mvp`, and all 4 verification commands pass.
 
 ## Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)

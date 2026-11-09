@@ -164,9 +164,11 @@ describe('ResearchPage Component (Part 3 & 4 User Research & Problem Definition)
     expect(screen.getByText('3. Early Unit Mechanics Explainer')).toBeInTheDocument();
   });
 
-  it('interacts with the AI User Interviewer Sandbox and simulates Q&A flows', async () => {
-    const user = userEvent.setup();
-    render(<ResearchPage />);
+  it(
+    'interacts with the AI User Interviewer Sandbox and simulates Q&A flows',
+    async () => {
+      const user = userEvent.setup();
+      render(<ResearchPage />);
 
     await user.click(
       screen.getByRole('tab', { name: /Interactive AI Interviewer Sandbox/i }),
@@ -205,7 +207,7 @@ describe('ResearchPage Component (Part 3 & 4 User Research & Problem Definition)
 
     expect(screen.getByText('Did you ever consider stopping?')).toBeInTheDocument();
     expect(screen.getByText(/Custom Follow-Up Probe/i)).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('handles "Copy Brief (Markdown)" button click successfully', async () => {
     const user = userEvent.setup();

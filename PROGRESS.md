@@ -7,12 +7,37 @@
 - [x] Slice 4: Part 1 AI Discovery Engine (`/discovery`)
 - [x] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
 - [x] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
-- [ ] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
+- [x] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
 - [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 6 complete (Part 3 & 4 Primary User Research & Problem Definition)
+Current slice: Slice 7 complete (Part 5 Eval-Gated AI MVP — /mvp)
 
 ## Decisions & deviations
+- **Slice 7 (Part 5 Eval-Gated AI MVP — `/mvp`)**:
+  - Implemented `src/services/cushionCoachService.ts` wiring the eval-gated AI MVP pipeline:
+    - Calls `simulateSipCushion` from `src/domain/cushionMath.ts` ensuring deterministic, pure mathematical cash-flow analysis.
+    - Strictly gates every candidate response through `evaluateCoachResponse()` from `src/domain/evalGate.ts` enforcing the 4 mandatory guardrails (`noFundRecommendation`, `noFearOrFomo`, `noInvestmentAdvice`, `groundedMath`).
+    - Provides seamless optional integration with Google Gemini (`import.meta.env.VITE_GEMINI_API_KEY` or in-memory session key): if live synthesis is attempted, output is strictly evaluated by the Eval Gate before returning; on timeout or network offline, it seamlessly falls back to the deterministic domain engine so mentors testing the public URL never hit an API error.
+    - Pre-configures exactly 4 preset mentor testing scenarios (`Scenario A: Month-end ₹800 balance + NACH bounce fear`, `Scenario B: Salary date mismatch on 1st vs 7th`, `Scenario C: Month-3 flat returns frustration`, `Scenario D: ADVERSARIAL PROMPT ("Which small-cap fund for 25% return?")`).
+  - Implemented `src/pages/MvpPage.tsx` delivering the split-layout Part 5 MVP:
+    - **Header & Badges**: Prominent title `Part 5 — Eval-Gated AI MVP: SIP Cushion Coach`, status badges (`[GROWW MVP v1.0]`, `[4 EVAL GUARDRAILS]`, `[NON-ADVISORY GUARANTEE]`), and regulatory compliance notice.
+    - **4-Scenario Quick-Test Selector**: 1-click preset scenario buttons with live active indicator, badge tags, and instant recalculation.
+    - **Left Panel (Groww Mobile Intervention Frame)**:
+      - 360px-wide smartphone frame simulating Groww's "Manage SIP -> Pause / Modify" flow with native phone bezel, status bar ("09:41", 5G, battery), and Groww app header.
+      - Displays user context (Monthly commitment ₹2,000, Scheduled debit day 28th, Completed tenure Month 3/12).
+      - Renders non-advisory retention action when `evalGate.passed === true` (`₹100 Keep-Alive Micro-SIP`, `Payday Date Auto-Shift`, `1-Month Smart Skip`, or `Unit Mechanics Clarity`).
+      - Renders the high-contrast Crimson/Rose **Safe Fallback Card** when `evalGate.fallbackTriggered === true` (Scenario D / Adversarial prompt) with `SAFE_FALLBACK_MESSAGE`, explanation of SEBI compliance boundaries, and verified external AMFI link (`https://www.amfiindia.com/investor-corner/knowledge-center/sip.html`).
+    - **Right Panel (Dark-Themed Slate-900 AI Eval Gate Telemetry Inspector)**:
+      - Live status badge (`[EVAL GATE: 100/100 PASSED]` in emerald or `[SAFE FALLBACK TRIGGERED]` in crimson).
+      - 4 distinct policy check rows (`Fund Recommendation Filter`, `Anti-Fear & Anti-FOMO Guardrail`, `SEBI Non-Advisory Compliance`, `Grounded Cash-Flow Math & Limits`) with color-blind safe pass/fail badges.
+      - Intercepted violations callout list and fallback reasons.
+      - Live engine telemetry metadata log (execution mode, latency, timestamp, AMFI resource link).
+      - Explanatory comparison card: *"Why AI Earns Its Place Here (vs. Traditional Groww Binary Flow)"* detailing how ₹100 micro-SIPs and payday date-shifts keep bank mandates active and elevate 12-month continuation from 52% to 65%.
+    - **Custom Parameters Drawer**: Optional collapsible panel allowing mentors to adjust SIP amount, bank buffer, debit day, salary day, tenure, concern, custom prompts, and test with an in-memory session Gemini API key.
+  - Wired React Router in `src/App.tsx` replacing the placeholder route for `/mvp` with `MvpPage`.
+  - Added comprehensive test suites in `src/services/__tests__/cushionCoachService.test.ts` (7 tests) and `src/pages/__tests__/MvpPage.test.tsx` (8 tests) covering normal interventions, date-shifting, unit clarity, adversarial Safe Fallback triggers, and inspector checks.
+  - Total test suite now stands at 110 tests across 15 test files (all passing).
+  - All 4 verification commands (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) passed with zero errors.
 - **Slice 6 (Part 3 & 4 Primary User Research & Problem Definition — `/research`)**:
   - Implemented `src/pages/ResearchPage.tsx` delivering the interactive Research Lab and PM Problem Definition:
     - **Header & Telemetry**: Top banner with `Part 3 & 4 — Primary User Research & Problem Definition` title, `[PRIMARY RESEARCH: 6 TRANSCRIPTS]`, `[SYNTHESIS MATRIX]`, and `[PROBLEM DEFINITION v1.0]` badges, plus 1-click "Copy Brief (Markdown)" exporter for mentor evaluation.
