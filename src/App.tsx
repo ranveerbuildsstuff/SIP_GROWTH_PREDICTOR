@@ -6,7 +6,7 @@ import DiscoveryPage from './pages/DiscoveryPage';
 import EvidencePage from './pages/EvidencePage';
 import ResearchPage from './pages/ResearchPage';
 import MvpPage from './pages/MvpPage';
-import PlaceholderPage from './pages/PlaceholderPage';
+import DeckAndResultsPage from './pages/DeckAndResultsPage';
 
 export const App: React.FC = () => {
   return (
@@ -19,23 +19,7 @@ export const App: React.FC = () => {
           <Route path="evidence" element={<EvidencePage />} />
           <Route path="research" element={<ResearchPage />} />
           <Route path="mvp" element={<MvpPage />} />
-          <Route
-            path="deck"
-            element={
-              <PlaceholderPage
-                title="Part 6–8 — Usability Testing, Success KPIs, Risks & 10-Slide Deck"
-                part="Part 6–8"
-                slice={8}
-                description="Complete executive suite with 3 user usability test logs, full risk matrix, and copy-ready 10-slide deck blueprint."
-                keyDeliverables={[
-                  '3 Target-segment user usability test logs of the SIP Cushion Coach',
-                  'Leading Indicators, Guardrail Metrics, and AI Quality Metrics Table with formulas',
-                  'Comprehensive 4-Category Risk & Mitigation Matrix (Technical, Behavioral, Business, Regulatory)',
-                  '10-Slide Presentation Deck Blueprint with full-sentence insight titles & compliance checker',
-                ]}
-              />
-            }
-          />
+          <Route path="deck" element={<DeckAndResultsPage />} />
           {/* Catch-all redirect to metrics */}
           <Route path="*" element={<Navigate to="/metrics" replace />} />
         </Route>

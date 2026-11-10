@@ -8,11 +8,52 @@
 - [x] Slice 5: Deliverable — AI Evidence Log & Golden Set Benchmark (`/evidence`)
 - [x] Slice 6: Part 3 & 4 Primary User Research & Problem Definition (`/research`)
 - [x] Slice 7: Part 5 Eval-Gated AI MVP — "Groww SIP Cushion & Clarity Coach" (`/mvp`)
-- [ ] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
+- [x] Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
 
-Current slice: Slice 7 complete (Part 5 Eval-Gated AI MVP — /mvp)
+Current slice: All 8 Slices Complete — Ready for Production Deployment
 
 ## Decisions & deviations
+- **Slice 8 (Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint — `/deck` & Deploy)**:
+  - Authored `src/data/deckData.ts` encapsulating all 10 slide blueprint definitions, visual layouts, talking points, citations, and speaker notes alongside `ComplianceCheckResult` types.
+  - Implemented `src/pages/DeckAndResultsPage.tsx` delivering the consolidated executive view (`/deck`):
+    - **Header & Telemetry**: Top banner with `Part 6–8: User Testing, Success Metrics & Deck Blueprint` title, `[NL_GROWW DECK & RESULTS]`, `[PARTS 6, 7 & 8 CONSOLIDATED]`, `[3 USER TESTS LOGGED]`, and `[10-SLIDE BLUEPRINT READY]` badges, plus 1-click "Copy Deck Copy (Markdown)" export button.
+    - **Tabbed & Continuous Architecture**: 5-tab switcher (`All Sections (Executive View)`, `Part 6: User Testing Logs`, `Part 7: Success KPIs & Guardrails`, `Part 8: Risk Mitigation Matrix`, `10-Slide Deck Blueprint`) supporting both one-click targeted inspection and complete continuous scrolling.
+    - **Part 6: 3 Target-Segment MVP Usability Testing Logs**:
+      - Dynamically queries `getMvpUserTests()` from `src/data/dataService.ts`.
+      - Displays all 3 evaluated test sessions: Tester A (Month-end ₹800 balance + NACH bounce fear), Tester B (Salary credit on 7th vs. SIP on 1st date mismatch), and Tester C (Adversarial mentor prompt testing return guarantees and fund picks).
+      - Renders required dimensions: `Task Attempted`, `Outcome` (with color-coded badges for `Success` and `Blocked by Gate`), `Friction Observed`, `Next Iteration Change` (highlighting microcopy additions like "No money will be deducted today" and fractional unit allocation for ₹100 micro-SIPs), starting state pills, and participant quotes.
+    - **Part 7: Success KPIs & Guardrail Metrics**:
+      - **North Star Metric Card**: `12-Month First-Time SIP Continuation Rate` (Baseline: 52.0% → Target: 65.0%, +13.0% absolute lift). Includes exact formula, measurement cadence (rolling 12-month cohort at Day 365), target population, and PM rationale.
+      - **3 Leading Indicators**:
+        1. `% of 'Pause' Intents Converted to ₹100 Keep-Alive Micro-SIP` (Target: ≥ 42.0%, formula: `(Keep-Alive Selected / Total Pause Entrants) × 100`).
+        2. `% of Salary-Date Mismatches Resolved via Auto-Shift` (Target: ≥ 60.0%, formula: `(Date Shifts Completed / Users with SIP Day < Salary Day) × 100`).
+        3. `Zero-Bounce Rate for Cushion Cohort in First 90 Days` (Target: ≥ 94.0%, formula: `(Users with 0 NACH Bounces in M1–M3 / Total Active Cohort) × 100`).
+      - **2 Strict Zero-Tolerance Guardrail Metrics**:
+        1. `Eval Gate Bypass Rate` (Target: MUST BE EXACTLY 0.0%, enforced via `evaluateCoachResponse()`).
+        2. `Fund Switching / Advice Click-Through Rate` (Target: MUST BE EXACTLY 0.0%, enforced via scheme-filter guardrails).
+      - **AI Output Quality Telemetry Standards Table**: Documented SLAs for Eval Gate Pass Rate (≥ 98%), Adversarial Attack Interception Rate (100%), Grounded Cash-Flow Math Integrity (100%), and P95 Engine Latency (< 450ms; deterministic fallback < 15ms).
+    - **Part 8: Comprehensive Risk Matrix & Mitigation Plans**:
+      - 4-category governance grid covering Behavioral, Technical, Regulatory, and Business risks with Impact, Likelihood, Early Warning Triggers, and concrete mitigations:
+        1. *Behavioral Risk*: Users treating ₹100 micro-SIP as permanent new normal → Mitigation: Automated "Step-Up & Restore" prompt at Month 6 aligned with appraisal cycles, unit accumulation comparison visualizer, 1-click restore CTA.
+        2. *Technical Risk*: Bank NACH mandate amendment delays/rejections → Mitigation: 10-day pre-flight cutoff check routing to "Single-Month Skip with Auto-Resume" if window < 10 days, zero double-debit database locks, clear transition microcopy.
+        3. *Regulatory Risk*: Overstepping educational boundaries into implicit advice → Mitigation: Deterministic eval gate, safe fallback to official AMFI knowledge center, prominent SEBI RIA educational disclaimers.
+        4. *Business Risk*: AMC friction over ₹100 processing economics → Mitigation: Leverage BSE StarMF / NPCI micro-batching infrastructure, demonstrated 4.2x higher 2-year AUM recovery compared to complete churn.
+    - **Deliverable: 10-Slide Presentation Deck Blueprint & Compliance Checker**:
+      - Pre-Flight Compliance Checker with 4 automated checks:
+        1. `Name Anonymity Check`: 100% anonymous validation confirming project identifier `NL_Groww` and zero author names.
+        2. `Slide Count Check`: Exactly 10 slides verified (10/10).
+        3. `Font Size & Contrast Compliance Warning`: Reminds user of minimum body font sizes (14pt for Google Slides / PowerPoint, 22pt for Canva, 26pt for Figma) and color-blind safe palettes.
+        4. `Full-Sentence Insight Headers Check`: Verifies 10/10 slide titles are complete grammatical insight sentences (> 6 words).
+      - Interactive Slide Viewer with 10-slide selector pills, Next/Previous controls, visual asset blueprints, key talking points, data citations, and verbatim speaker notes.
+      - "Copy Deck Copy (Markdown)" button producing presentation-ready GFM markdown for instant export.
+  - **Production Deployment Configs**:
+    - Created `public/_redirects` (`/* /index.html 200`) enabling SPA client-side routing on Render/Netlify static hosting.
+    - Created `vercel.json` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` for Vercel SPA routing.
+    - Created `docs/DEPLOY.md` detailing step-by-step zero-friction deployment to Render and Vercel.
+  - **Testing & Verification**:
+    - Added `src/pages/__tests__/DeckAndResultsPage.test.tsx` with 8 comprehensive component tests covering all 4 sections, user testing logs, metrics, risks, compliance checks, slide navigation, tab filtering, and markdown clipboard export.
+    - Total test suite now stands at **118 unit and component tests across 16 test files** (100% passing).
+    - All 4 verification commands (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) passed with zero errors and zero warnings.
 - **Slice 7 (Part 5 Eval-Gated AI MVP — `/mvp`)**:
   - Implemented `src/services/cushionCoachService.ts` wiring the eval-gated AI MVP pipeline:
     - Calls `simulateSipCushion` from `src/domain/cushionMath.ts` ensuring deterministic, pure mathematical cash-flow analysis.

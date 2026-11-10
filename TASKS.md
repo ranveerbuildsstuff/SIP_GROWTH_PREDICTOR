@@ -2,7 +2,7 @@
 
 Build only the slice named by the user; mark it CURRENT while working.
 
-Current slice: Slice 7 complete (Part 5 Eval-Gated AI MVP — /mvp)
+Current slice: Slice 8 complete (All 8 Fellowship Slices Finished — Ready for Production Deployment)
 
 ## Slice 1: Scaffold + Domain Model (`src/domain`)
 - [x] Scaffold Vite + React + TypeScript (strict) + Tailwind CSS + React Router (`react-router-dom`) + Vitest + React Testing Library + ESLint + Prettier; configure scripts `dev`, `build`, `typecheck`, `lint`, `test`.
@@ -69,14 +69,14 @@ Current slice: Slice 7 complete (Part 5 Eval-Gated AI MVP — /mvp)
 - **Done when**: Mentors can test real tasks and trigger the visible Safe Fallback in 1 click on `/mvp`, and all 4 verification commands pass.
 
 ## Slice 8: Part 6–8 User Testing, Success Metrics, Risks & 10-Slide Deck Blueprint (`/deck` & Deploy)
-- [ ] Build `src/pages/DeckAndResultsPage.tsx` (`/deck`) uniting:
+- [x] Build `src/pages/DeckAndResultsPage.tsx` (`/deck`) uniting:
   - Part 6: 3 Target-Segment MVP User Testing logs (task attempted, outcome, friction observed, next iteration change).
   - Part 7: Success Metrics table (North Star metric, Leading Indicators, Guardrail Metrics, AI Output Quality Metrics with exact formulas & rationale).
   - Part 8: Risks & Mitigation Matrix (technical, behavioral, business, and regulatory risks + concrete mitigations).
   - 10-Slide Deck Blueprint & Compliance Checker (`NL_Groww` naming, zero author name check, full-sentence insight slide titles, color-blind palette check, copy-to-slide export).
-- [ ] Add `public/_redirects` and `vercel.json` / `render.yaml` so SPA client-side routes (`/discovery`, `/mvp`, `/evidence`, `/research`, `/metrics`, `/deck`) resolve cleanly on refresh in production.
-- [ ] Add `docs/DEPLOY.md` with exact zero-friction deployment instructions for Render and Vercel.
-- [ ] Add component tests for `/deck` and run full accessibility & anonymity checks.
+- [x] Add `public/_redirects` and `vercel.json` / `render.yaml` so SPA client-side routes (`/discovery`, `/mvp`, `/evidence`, `/research`, `/metrics`, `/deck`) resolve cleanly on refresh in production.
+- [x] Add `docs/DEPLOY.md` with exact zero-friction deployment instructions for Render and Vercel.
+- [x] Add component tests for `/deck` and run full accessibility & anonymity checks.
 - **Done when**: All 8 parts of the fellowship prompt are complete, tested, and ready for production deployment.
 
 ## Parking lot
